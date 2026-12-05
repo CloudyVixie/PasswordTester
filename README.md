@@ -1,63 +1,78 @@
 # PasswordTester
 
-O PasswordTester é uma aplicação educativa que analisa características de uma senha e apresenta uma pontuação acompanhada de sugestões para torná-la menos previsível. O projeto foi desenvolvido para demonstrar conceitos de cibersegurança.
+Aplicação educativa que analisa características de uma senha e apresenta uma pontuação acompanhada de sugestões para reduzir padrões previsíveis.
 
-## O que o projeto faz
+O projeto demonstra conceitos introdutórios de segurança da informação e análise de senhas. Não substitui ferramentas profissionais de avaliação.
 
-- Analisa o comprimento e os tipos de caracteres usados na senha.
+## Funcionalidades
+
+- Avalia comprimento e variedade de caracteres.
 - Identifica algumas sequências previsíveis e repetições.
-- Mostra uma pontuação de 0 a 10 e sugestões para melhorar a senha.
-- Apresenta estimativas teóricas de tempo para tentativas online e para um cenário offline com NTLM e uma RTX 4090.
+- Apresenta uma pontuação de 0 a 10 e sugestões.
+- Exibe estimativas teóricas de tempo para cenários online e offline.
 - Permite analisar até cinco senhas por sessão.
-- Registra idade e sexo dos participantes no MariaDB.
+- Disponibiliza um formulário de participação com registro no MariaDB.
 
-A análise da senha é feita no navegador. A senha digitada não é enviada ao servidor nem armazenada no banco de dados. O banco guarda somente os dados informados no formulário de participação.
+A análise acontece no navegador. A senha digitada não é enviada ao servidor nem gravada no banco de dados. O banco registra somente os dados preenchidos no formulário de participação.
 
 ## Tecnologias
 
-- HTML, CSS e JavaScript
-- Node.js e Express
+- HTML
+- CSS
+- JavaScript
+- Node.js
+- Express
 - MariaDB
 
 ## Como executar
 
 É necessário ter Node.js e MariaDB instalados.
 
-1. Clone o repositório e entre na pasta do projeto.
-2. Instale as dependências:
+### 1. Instalar dependências
 
-   ```bash
-   npm install
-   ```
+Na pasta do projeto:
 
-3. Crie o banco e a tabela no MariaDB:
+```bash
+npm install
+```
 
-   ```sql
-   CREATE DATABASE IF NOT EXISTS epa3110;
-   USE epa3110;
+### 2. Criar o banco
 
-   CREATE TABLE participantes (
-       id INT AUTO_INCREMENT PRIMARY KEY,
-       idade INT NOT NULL,
-       sexo ENUM('Masculino', 'Feminino', 'Não binário') NOT NULL
-   );
-   ```
+Execute no MariaDB:
 
-4. Confira as credenciais em `backend/config.js` e ajuste-as ao seu ambiente.
-5. Inicie o servidor:
+```sql
+CREATE DATABASE IF NOT EXISTS epa3110;
+USE epa3110;
 
-   ```bash
-   npm start
-   ```
+CREATE TABLE participantes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    idade INT NOT NULL,
+    sexo ENUM('Masculino', 'Feminino', 'Não binário') NOT NULL
+);
+```
 
-6. Acesse [http://localhost:3000](http://localhost:3000).
+### 3. Configurar a conexão
 
-## Limitações
+Confira as credenciais em `backend/config.js` e ajuste-as para o ambiente local.
 
-O PasswordTester tem finalidade educativa e não substitui uma ferramenta profissional de avaliação de senhas. A pontuação usa critérios simples, e as estimativas são modelos aproximados. Os resultados reais dependem do método de hash, do hardware e de outros fatores.
+### 4. Iniciar
 
-O cenário offline usa uma referência de desempenho para NTLM e RTX 4090; não representa a velocidade de quebra de todos os tipos de hash.
+```bash
+npm start
+```
 
-## Uso de IA
+A aplicação ficará disponível em [http://localhost:3000](http://localhost:3000).
 
-Os textos da interface e o CSS foram feitos com auxílio de IA. A aplicação e sua lógica foram organizadas para demonstrar o funcionamento da análise de senhas.
+## Limitações das estimativas
+
+A pontuação utiliza critérios simplificados. As estimativas de tempo são aproximações e dependem de fatores como algoritmo de hash, hardware, limites de tentativa e método de ataque.
+
+O cenário offline apresentado utiliza uma referência específica de desempenho para NTLM e RTX 4090. Não representa a velocidade de quebra de qualquer senha ou hash.
+
+## Uso de inteligência artificial
+
+Textos da interface e estilos CSS tiveram auxílio de inteligência artificial. A lógica da aplicação foi organizada para demonstrar o funcionamento da análise.
+
+## Licença
+
+Consulte o arquivo [LICENSE](LICENSE), caso disponível no repositório.
